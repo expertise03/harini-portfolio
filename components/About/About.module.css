@@ -1,0 +1,113 @@
+/* ============================================================
+   About.module.css — About section styles
+   ============================================================ */
+
+/* ── Section ─────────────────────────────────────────────── */
+.section {
+  min-height: 100vh;
+  padding: 8rem 6vw;
+  background: linear-gradient(180deg, #050505 0%, #0b0b0f 100%);
+  border-top: 1px solid rgba(255, 140, 66, 0.12);
+  position: relative;
+  z-index: 10;
+}
+
+/* ── Inner centred column ────────────────────────────────── */
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ── Accent line ─────────────────────────────────────────── */
+.accentLine {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, #ff8c42, transparent);
+  flex-shrink: 0;
+}
+
+/* ── Tag label ───────────────────────────────────────────── */
+.tag {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  color: #ff8c42;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* ── Heading ─────────────────────────────────────────────── */
+.heading {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.1;
+  color: var(--white);
+}
+
+.gradientText {
+  background: linear-gradient(135deg, #FFD700, #FFE44D, #FFA500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Body paragraph ──────────────────────────────────────── */
+.body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 300;
+  max-width: 520px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+/* ── Stats row ───────────────────────────────────────────── */
+.stats {
+  display: flex;
+  gap: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 2rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.statValue {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: #FFD700;
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(255,215,0,0.4);
+}
+
+.statLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: rgba(255, 215, 0, 0.5);
+  text-transform: uppercase;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .section {
+    padding: 6rem 5vw;
+  }
+
+  .stats {
+    gap: 2rem;
+  }
+}

@@ -1,0 +1,245 @@
+/* ============================================================
+   Projects.module.css — 3D flip card grid section
+   ============================================================ */
+
+/* ── Section ─────────────────────────────────────────────────── */
+.section {
+  min-height: 100vh;
+  padding: 8rem 6vw;
+  background: linear-gradient(180deg, #0b0b0f 0%, #050505 100%);
+  position: relative;
+  z-index: 10;
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+.sectionTag {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 0.75rem;
+}
+
+.heading {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: var(--white);
+  line-height: 1.1;
+}
+
+/* ── Grid ────────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  /* center the last incomplete row */
+  justify-content: center;
+}
+
+/* Force last 2 cards to center in their row */
+.grid > *:nth-last-child(2):nth-child(3n+1) {
+  grid-column: 1 / 2;
+  justify-self: end;
+}
+.grid > *:last-child:nth-child(3n+2) {
+  grid-column: 2 / 3;
+  justify-self: start;
+}
+
+/* ── Card wrapper (perspective container) ────────────────────── */
+.cardWrapper {
+  width: 100%;
+  height: 420px;
+  perspective: 1200px;
+  cursor: pointer;
+  /* Colored top border via CSS variable */
+  border-top: 3px solid var(--card-accent, #FFD700);
+  border-radius: 16px;
+  transition: box-shadow 0.3s ease;
+}
+
+.cardWrapper:hover {
+  box-shadow: 0 0 30px color-mix(in srgb, var(--card-accent, #FFD700) 40%, transparent);
+}
+
+/* ── Inner card (the rotating element) ──────────────────────── */
+.cardInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Hover flip — desktop only (overridden on touch devices via JS state) */
+.cardWrapper:hover .cardInner {
+  transform: rotateY(180deg);
+}
+
+/* State-driven flip (keyboard / touch toggle) */
+.cardInner.flipped {
+  transform: rotateY(180deg);
+}
+
+/* ── Shared face styles ──────────────────────────────────────── */
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 2rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ── Front face ──────────────────────────────────────────────── */
+.front {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Category tag */
+.categoryTag {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+/* Project title */
+.projectTitle {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+/* Date range */
+.dateRange {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Tech badge row */
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.techBadge {
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 100px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  color: #FFE44D;
+  font-family: var(--font-mono), monospace;
+  white-space: nowrap;
+}
+
+/* ── Back face ───────────────────────────────────────────────── */
+.back {
+  background: rgba(255, 215, 0, 0.06);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Description */
+.description {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+}
+
+/* Role badge */
+.roleBadge {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--orange);
+  letter-spacing: 0.05em;
+}
+
+/* Links row */
+.linksRow {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.linkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--orange);
+  border-radius: 100px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.linkBtn:hover {
+  background: var(--orange);
+  color: #050505;
+}
+
+.linkBtn:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* ── Focus outline on card wrapper ───────────────────────────── */
+.cardWrapper:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+/* ── Mobile: disable CSS hover flip; rely on JS state only ──── */
+@media (hover: none) {
+  .cardWrapper:hover .cardInner {
+    transform: none;
+  }
+}
+
+/* ── Responsive padding ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .section {
+    padding: 6rem 5vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 5rem 1.25rem;
+  }
+}

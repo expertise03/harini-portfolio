@@ -1,0 +1,135 @@
+/* ============================================================
+   Experience.module.css — Vertical timeline section
+   ============================================================ */
+
+/* ── Section ─────────────────────────────────────────────── */
+.section {
+  min-height: 100vh;
+  padding: 8rem 6vw;
+  background: #0b0b0f;
+  position: relative;
+  z-index: 10;
+}
+
+/* ── Header area ─────────────────────────────────────────── */
+.tag {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #FFD700;
+  margin-bottom: 0.75rem;
+}
+
+.heading {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+/* ── Timeline list ───────────────────────────────────────── */
+.timeline {
+  position: relative;
+  list-style: none;
+  padding-left: 2rem;
+  max-width: 800px;
+  margin: 3rem auto 0;
+}
+
+/* Vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 215, 0, 0.2);
+}
+
+/* ── Individual timeline item ────────────────────────────── */
+.item {
+  position: relative;
+  padding: 0 0 3rem 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Glowing dot connector */
+.item::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FFD700;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+}
+
+/* ── Role title ──────────────────────────────────────────── */
+.role {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #ffffff;
+}
+
+/* ── Separator dot ───────────────────────────────────────── */
+.separator {
+  margin: 0 0.5rem;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Company name ────────────────────────────────────────── */
+.company {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: #FFD700;
+}
+
+/* ── Date + location line ────────────────────────────────── */
+.meta {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 0.3rem;
+}
+
+/* ── Responsibilities list ───────────────────────────────── */
+.responsibilities {
+  list-style: disc;
+  margin-top: 0.75rem;
+  padding-left: 1rem;
+}
+
+.responsibilities li {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.6;
+  margin-bottom: 0.35rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .section {
+    padding: 6rem 5vw;
+  }
+
+  .timeline {
+    padding-left: 1.5rem;
+  }
+
+  .item {
+    padding-left: 2rem;
+  }
+}

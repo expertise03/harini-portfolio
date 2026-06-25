@@ -1,0 +1,137 @@
+/* ============================================================
+   Leadership Section — Timeline Layout
+   ============================================================ */
+
+.leadership {
+  min-height: 60vh;
+  padding: 8rem 6vw;
+  background: #0b0b0f;
+  position: relative;
+  z-index: 10;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Section Header */
+.tag {
+  font-family: var(--font-dm-mono), 'Courier New', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.heading {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: var(--white);
+  margin-bottom: 3rem;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  list-style: none;
+  padding-left: 2rem;
+  max-width: 800px;
+  margin: 3rem auto 0;
+}
+
+/* Vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 215, 0, 0.2);
+}
+
+/* Timeline Items */
+.timelineItem {
+  position: relative;
+  padding: 0 0 3rem 2.5rem;
+}
+
+/* Glowing dot connector */
+.timelineItem::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FFD700;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.topLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.role {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--white);
+}
+
+.separator {
+  color: var(--orange);
+  font-weight: 400;
+}
+
+.organisation {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: #FFD700;
+}
+
+.duration {
+  font-family: var(--font-dm-mono), 'Courier New', monospace;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 0.25rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .leadership {
+    padding: 6rem 4vw;
+  }
+
+  .heading {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+  }
+
+  .timeline {
+    padding-left: 1.5rem;
+  }
+
+  .timelineItem {
+    padding: 0 0 2.5rem 2rem;
+  }
+
+  .role,
+  .organisation {
+    font-size: 1rem;
+  }
+}

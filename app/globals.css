@@ -2,17 +2,21 @@
    CSS Custom Properties — Design Token System
    ============================================================ */
 :root {
-  --bg: #050505;
-  --surface: #0b0b0f;
-  --orange: #ff8c42;
-  --orange-light: #ffb347;
-  --orange-pale: #fff0d4;
+  --bg: #060608;
+  --surface: #0d0d12;
+  --orange: #FFD700;
+  --orange-light: #FFE44D;
+  --orange-pale: #FFF8DC;
   --blue-glow: #6ec6f5;
   --white: #ffffff;
-  --text-muted: rgba(255, 255, 255, 0.45);
-  --text-dim: rgba(255, 255, 255, 0.25);
-  --border: rgba(255, 255, 255, 0.08);
-  --glass: rgba(255, 255, 255, 0.07);
+  --text-muted: rgba(255, 255, 255, 0.85);
+  --text-dim: rgba(255, 215, 0, 0.55);
+  --border: rgba(255, 215, 0, 0.18);
+  --glass: rgba(255, 215, 0, 0.06);
+  --gold: #FFD700;
+  --gold-light: #FFE44D;
+  --gold-warm: #FF6B00;
+  --gold-glow: rgba(255, 215, 0, 0.4);
 }
 
 /* ============================================================
@@ -52,3 +56,23 @@ video {
   max-width: 100%;
   display: block;
 }
+
+/* ── Global scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.35); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #FFD700; }
+
+/* ── Gold selection highlight ── */
+::selection { background: rgba(255,215,0,0.25); color: #fff; }
+
+/* ── Utility: gold gradient text ── */
+.gold-text {
+  background: linear-gradient(135deg, #FFD700, #FFE44D, #FFA500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── 3D perspective root ── */
+html { perspective: 1200px; }
